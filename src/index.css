@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* EcoFinds Design System - Sustainable marketplace theme
+All colors are HSL for semantic consistency
+*/
+
+@layer base {
+  :root {
+    /* Base eco-friendly palette */
+    --background: 120 25% 98%;
+    --foreground: 150 15% 15%;
+
+    /* Card system */
+    --card: 0 0% 100%;
+    --card-foreground: 150 15% 15%;
+
+    /* Interactive elements */
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 15% 15%;
+
+    /* Primary - Forest Green */
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 142 70% 40%;
+
+    /* Secondary - Sage Green */
+    --secondary: 145 25% 85%;
+    --secondary-foreground: 150 15% 25%;
+    --secondary-hover: 145 25% 80%;
+
+    /* Accent - Earth Brown */
+    --accent: 25 35% 70%;
+    --accent-foreground: 150 15% 15%;
+    --accent-hover: 25 35% 65%;
+
+    /* Muted tones */
+    --muted: 120 15% 95%;
+    --muted-foreground: 150 10% 50%;
+
+    /* Success green */
+    --success: 120 65% 50%;
+    --success-foreground: 0 0% 100%;
+
+    /* Destructive */
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 145 20% 88%;
+    --input: 145 20% 92%;
+    --ring: 142 70% 45%;
+
+    /* Design tokens */
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(142 60% 55%));
+    --gradient-earth: linear-gradient(135deg, hsl(var(--accent)), hsl(35 40% 75%));
+    --gradient-subtle: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(var(--primary) / 0.1);
+    --shadow-card: 0 8px 30px -8px hsl(var(--primary) / 0.15);
+    --shadow-floating: 0 12px 40px -10px hsl(var(--primary) / 0.2);
+
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    /* Sidebar - keeping for compatibility */
+    --sidebar-background: hsl(var(--muted));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: hsl(var(--accent));
+    --sidebar-accent-foreground: hsl(var(--accent-foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+
+  .dark {
+    /* Dark mode for eco theme */
+    --background: 150 15% 8%;
+    --foreground: 120 25% 95%;
+
+    --card: 150 15% 10%;
+    --card-foreground: 120 25% 95%;
+
+    --popover: 150 15% 10%;
+    --popover-foreground: 120 25% 95%;
+
+    --primary: 142 60% 55%;
+    --primary-foreground: 150 15% 8%;
+    --primary-hover: 142 60% 60%;
+
+    --secondary: 150 15% 15%;
+    --secondary-foreground: 120 25% 90%;
+    --secondary-hover: 150 15% 20%;
+
+    --accent: 25 25% 40%;
+    --accent-foreground: 120 25% 95%;
+    --accent-hover: 25 25% 45%;
+
+    --muted: 150 15% 12%;
+    --muted-foreground: 150 10% 65%;
+
+    --success: 120 55% 55%;
+    --success-foreground: 150 15% 8%;
+
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 120 25% 95%;
+
+    --border: 150 15% 20%;
+    --input: 150 15% 18%;
+    --ring: 142 60% 55%;
+
+    --sidebar-background: hsl(var(--card));
+    --sidebar-foreground: hsl(var(--foreground));
+    --sidebar-primary: hsl(var(--primary));
+    --sidebar-primary-foreground: hsl(var(--primary-foreground));
+    --sidebar-accent: hsl(var(--accent));
+    --sidebar-accent-foreground: hsl(var(--accent-foreground));
+    --sidebar-border: hsl(var(--border));
+    --sidebar-ring: hsl(var(--ring));
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-muted;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary/30 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary/50;
+  }
+}
+
+@layer components {
+  /* Card variants */
+  .card-eco {
+    @apply bg-card border border-border rounded-2xl shadow-lg transition-all duration-300;
+  }
+
+  .card-eco-hover {
+    @apply card-eco hover:shadow-xl hover:scale-[1.02] hover:border-primary/20;
+  }
+
+  .card-eco-product {
+    @apply card-eco-hover p-4 space-y-3;
+  }
+
+  /* Button enhancements */
+  .btn-eco-primary {
+    @apply bg-gradient-to-r from-primary to-primary/90 hover:from-primary-hover hover:to-primary text-primary-foreground;
+  }
+
+  .btn-eco-secondary {
+    @apply bg-secondary hover:bg-secondary-hover text-secondary-foreground border border-border;
+  }
+
+  .btn-eco-floating {
+    @apply fixed bottom-6 right-6 bg-gradient-to-r from-primary to-success text-white rounded-full shadow-floating hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+  }
+
+  /* Form elements */
+  .input-eco {
+    @apply bg-input border-border focus:border-primary focus:ring-2 focus:ring-primary/20 rounded-lg transition-all duration-200;
+  }
+
+  /* Loading states */
+  .skeleton-eco {
+    @apply animate-pulse bg-muted rounded-lg;
+  }
+
+  .shimmer-eco {
+    @apply relative overflow-hidden bg-muted rounded-lg;
+  }
+
+  .shimmer-eco::after {
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+    animation: shimmer 2s infinite;
+  }
+
+  /* Layout utilities */
+  .grid-eco-products {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+  }
+
+  .container-eco {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@layer utilities {
+  /* Custom animations */
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+  }
+
+  /* Gradient text */
+  .text-gradient-eco {
+    @apply bg-gradient-to-r from-primary to-success bg-clip-text text-transparent;
+  }
+
+  /* Shadow utilities */
+  .shadow-floating {
+    box-shadow: var(--shadow-floating);
+  }
+
+  /* Floating animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-float-delayed {
+    animation: float 6s ease-in-out infinite 2s;
+  }
+  
+  .animate-float-delayed-2 {
+    animation: float 6s ease-in-out infinite 4s;
+  }
+  
+  .animate-float-slow {
+    animation: float 8s ease-in-out infinite 1s;
+  }
+
+  /* Gentle animations */
+  .animate-float-gentle {
+    animation: float-gentle 4s ease-in-out infinite;
+  }
+  
+  .animate-float-gentle-delayed {
+    animation: float-gentle 4s ease-in-out infinite 1s;
+  }
+  
+  .animate-float-gentle-slow {
+    animation: float-gentle 6s ease-in-out infinite 2s;
+  }
+
+  .animate-bounce-gentle {
+    animation: bounce-gentle 2s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px) translateX(0px);
+    }
+    25% {
+      transform: translateY(-20px) translateX(10px);
+    }
+    50% {
+      transform: translateY(-10px) translateX(-5px);
+    }
+    75% {
+      transform: translateY(-15px) translateX(8px);
+    }
+  }
+
+  @keyframes float-gentle {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes bounce-gentle {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Gradient animation */
+  .animate-gradient-slow {
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+  }
+
+  @keyframes gradient {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Backdrop effects */
+  .backdrop-eco {
+    @apply backdrop-blur-sm bg-background/80 border border-border/50;
+  }
+}
